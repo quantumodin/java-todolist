@@ -8,7 +8,7 @@ public class ToDoList {
         this.toDoListName = name;
     }
 
-    public void createTask(String taskName, int taskDate, String taskComment, boolean taskStatus) {
+    public void createTask(String taskName, int[] taskDate, String taskComment, boolean taskStatus) {
         Task ListTask = new Task(taskName, taskDate, taskComment, taskStatus);
         tasksList.add(ListTask);
     }
@@ -17,7 +17,7 @@ public class ToDoList {
         tasksList.get(task).editName(newName);
     }
 
-    public void editTaskDate(int task, int newDate) {
+    public void editTaskDate(int task, int[] newDate) {
         tasksList.get(task).editDate(newDate);
     }
 
@@ -29,8 +29,24 @@ public class ToDoList {
         tasksList.get(task).editStatus(newStatus);
     }
 
+    public void deleteTask(int task) {
+        tasksList.remove(task);
+    }
+
+    public String getListName() {
+        return this.toDoListName;
+    }
+
     public Task getTask(int task) {
         return tasksList.get(task);
+    }
+
+    public int getTaskCount() {
+        return tasksList.size();
+    }
+
+    public boolean getTaskStatus(int task) {
+        return tasksList.get(task).getStatus();
     }
 
     public String toString() {
@@ -41,9 +57,17 @@ public class ToDoList {
             String name = task.getName();
             String date = task.getDate();
             String comment = task.getComment();
-            String status = String.valueOf(task.getStatus());
+            String status = "";
+            if (task.getStatus()) {
+                status = "Yes";
+            } else {
+                status = "No";
+            }
 
-            tasks += String.valueOf(taskNumer) + ") " + name + ":\n  Due: " + date + "\n  Comments: " + comment + "\n  Completed: " + status + "\n";
+            tasks +=    String.valueOf(taskNumer) + ") " + 
+                        name + ":\n  Due: " + date + "\n  Comments: " + 
+                        comment + "\n  Completed: " + 
+                        status + "\n";
             taskNumer++;
         }
 
